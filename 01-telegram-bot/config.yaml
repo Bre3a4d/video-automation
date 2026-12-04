@@ -1,0 +1,29 @@
+timezone: Europe/Zagreb
+send_hour: 9            # sat slanja (po lokalnom vremenu)
+top_n: 15               # koliko linkova u poruci
+recommend_n: 3          # koliko preporuka za rekreiranje
+results_per_hashtag: 100
+
+hashtags: [chinaside, haul, taobao, weidian, kakobuy, hipobuy, uniquefinds, v1cktur]
+
+# Za općenite hashtagove (#haul) video mora spominjati nešto iz Kine/agenta, inače se preskače
+relevance_keywords: [taobao, weidian, "1688", kakobuy, hipobuy, cnfans, mulebuy, allchinabuy, pandabuy,
+  agent, china, chinese, spreadsheet, rep, reps, w2c, qc, seller, finds, aliexpress, temu, v1cktur, chinaside]
+
+# Tipovi videa -> ključne riječi u opisu/hashtagovima
+types:
+  tutorial: [how to, tutorial, guide, step by step, kako, explained, beginner, first order, shipping, spreadsheet, discount, coupon, code]
+  seller:   [seller, sellers, best seller, top seller, store, shop, w2c, where to cop, link in bio, links]
+  unboxing: [unboxing, unbox, haul, package, parcel, qc, quality check, try on, tryon, review, opening]
+  finds:    [finds, find, must have, gadgets, under $, cheap, dupe, amazon finds, unique]
+
+# Koliko tip donosi affiliatea (1.0 = najviše). Tutorial i unboxing guraju ljude na prvu narudžbu preko linka.
+affiliate_weight: {tutorial: 1.0, unboxing: 0.95, seller: 0.9, finds: 0.8, other: 0.5}
+
+# Koji tip ide na koji profil
+profile_for_type:
+  tutorial: en-lice
+  seller: en-lice
+  unboxing: en-faceless
+  finds: en-faceless
+  other: hr-sve
