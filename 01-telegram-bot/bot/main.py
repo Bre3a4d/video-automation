@@ -92,7 +92,16 @@ def main():
         items = json.loads(Path(a.sample).read_text())
     else:
         from fetch import fetch_hashtags
-        items = fetch_hashtags(cfg["hashtags"], cfg["results_per_hashtag"])
+        try:
+            items = fetch_hashtags(cfg["hashtags"], cfg["results_per_hashtag"], cfg["max_cost_usd_per_run"])
+        except Exception as ex:
+            err = getattr(getattr(ex, "response", None), "text", "") or str(ex)
+            msg = f"⚠️ Apify nije vratio videe: {html.escape(err[:300])}\nNajčešće: potrošen mjesečni limit na apify.com → Billing."
+            print(msg)
+            if not a.dry_run:
+                from telegram import send
+                send(msg)
+            sys.exit(1)
     top = rank(items, cfg)
     if not top:
         msg = "⚠️ U zadnja 24 h nisam našao videe o muškoj robi s kineskim agentima. Provjeri Apify token/limit."

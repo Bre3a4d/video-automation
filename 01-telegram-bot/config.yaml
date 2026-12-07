@@ -3,6 +3,7 @@ send_hour: 9            # sat slanja (po lokalnom vremenu)
 top_n: 15               # koliko linkova u poruci
 recommend_n: 3          # koliko preporuka za rekreiranje
 results_per_hashtag: 100
+max_cost_usd_per_run: 1.0   # Apify ograničenje troška po pokretanju (1.0 $ ≈ 330 videa)
 hours_back: 24          # samo videi objavljeni u zadnja 24 h
 translate_to: en        # prijevod opisa koji nisu na engleskom/hrvatskom
 keep_languages: [en, hr]
