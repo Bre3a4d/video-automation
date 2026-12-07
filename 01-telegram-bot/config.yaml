@@ -2,15 +2,17 @@ timezone: Europe/Zagreb
 send_hour: 9            # sat slanja (po lokalnom vremenu)
 top_n: 8                # koliko linkova u poruci (15 kad kupiš plan)
 recommend_n: 3          # koliko preporuka za rekreiranje
-results_per_hashtag: 25   # 8 hashtagova x 25 = 200 videa ≈ 0.60 $ po danu
-max_cost_usd_per_run: 0.6   # Apify ograničenje troška po pokretanju (0.6 $ ≈ 200 videa)
+results_per_query: 25    # 8 upita x 25 = 200 videa
+max_cost_usd_per_run: 1.0   # Apify ograničenje troška po pokretanju (filter datuma se dodatno naplaćuje)
 hours_back: 24          # samo videi objavljeni u zadnja 24 h
 translate_to: en        # prijevod opisa koji nisu na engleskom/hrvatskom
 keep_languages: [en, hr]
 
-# Štedni način: samo hashtagovi agenata (skoro svaki video prolazi filter). Kad kupiš plan, vrati i ove:
+# TikTok PRETRAGA s filterom "zadnja 24 h" (hashtag stranice vraćaju stare popularne videe -> 0 rezultata).
+# Svaki upit = 1 pretraga; dodaj/makni po želji. Stari hashtagovi koje možemo vratiti:
 # haul, taobao, uniquefinds, v1cktur, oopbuy, weidianfinds, fashionreps
-hashtags: [kakobuy, litbuy, hipobuy, cnfans, mulebuy, weidian, kakobuyfinds, chinaside]
+search_queries: [kakobuy haul, kakobuy men, litbuy haul, hipobuy haul, cnfans haul, mulebuy haul, weidian finds men, kakobuy finds]
+search_date_filter: PAST_24_HOURS
 
 # 1) Video MORA spominjati kineskog agenta ili platformu
 agent_keywords: [litbuy, kakobuy, hipobuy, cnfans, mulebuy, oopbuy, allchinabuy, sugargoo, superbuy, acbuy,

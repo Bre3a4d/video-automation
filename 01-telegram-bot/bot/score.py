@@ -84,8 +84,8 @@ def rank(items, cfg, now=None):
             s["full_text"] = (v.get("text") or "").replace("\n", " ")
             out.append(s)
     out.sort(key=lambda x: x["score"], reverse=True)
-    print(f"U zadnjih {cfg['hours_back']} h: {len(seen)} videa, prošlo {len(out)}, odbijeno {rejected}")
-    return out[: cfg["top_n"]]
+    print(f"Apify vratio {len(items)}; u zadnjih {cfg['hours_back']} h: {len(seen)}, prošlo {len(out)}, odbijeno {rejected}")
+    return out[: cfg["top_n"]], {"in_window": len(seen), "rejected": rejected}
 
 
 def recommend(top, cfg):

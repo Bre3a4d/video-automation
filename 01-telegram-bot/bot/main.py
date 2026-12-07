@@ -91,9 +91,10 @@ def main():
     if a.sample:
         items = json.loads(Path(a.sample).read_text())
     else:
-        from fetch import fetch_hashtags
+        from fetch import fetch_search
         try:
-            items = fetch_hashtags(cfg["hashtags"], cfg["results_per_hashtag"], cfg["max_cost_usd_per_run"])
+            items = fetch_search(cfg["search_queries"], cfg["results_per_query"], cfg["search_date_filter"],
+                                 cfg["max_cost_usd_per_run"])
         except Exception as ex:
             err = getattr(getattr(ex, "response", None), "text", "") or str(ex)
             msg = f"⚠️ Apify nije vratio videe: {html.escape(err[:300])}\nNajčešće: potrošen mjesečni limit na apify.com → Billing."
@@ -102,9 +103,11 @@ def main():
                 from telegram import send
                 send(msg)
             sys.exit(1)
-    top = rank(items, cfg)
+    top, stats = rank(items, cfg)
     if not top:
-        msg = "⚠️ U zadnja 24 h nisam našao videe o muškoj robi s kineskim agentima. Provjeri Apify token/limit."
+        msg = ("⚠️ Nijedan video nije prošao filtere.\n"
+               f"Apify vratio: {len(items)} · iz zadnjih {cfg['hours_back']} h: {stats['in_window']} · "
+               f"odbijeno: {stats['rejected']}\nPošalji ovu poruku Claudeu.")
     else:
         if not a.sample:
             add_translations(top, cfg)
