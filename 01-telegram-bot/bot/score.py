@@ -1,5 +1,7 @@
 """Filtriranje (jučerašnji videi), bodovanje i preporuke."""
 import math
+import re
+import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -9,17 +11,22 @@ def _text(v):
     return f"{v.get('text') or ''} {tags}".lower()
 
 
+_RX = {}
+
+
+def has(t, words):
+    """Broji riječi iz liste koje se pojavljuju kao cijele riječi (da 'men' ne pogodi 'women')."""
+    key = tuple(words)
+    if key not in _RX:
+        _RX[key] = re.compile(r"(?<![\w#])#?(" + "|".join(re.escape(str(w).lower()) for w in words) + r")(?!\w)")
+    return len(set(_RX[key].findall(t)))
+
+
 def classify(v, cfg):
     t = _text(v)
-    hits = {k: sum(w in t for w in words) for k, words in cfg["types"].items()}
+    hits = {k: has(t, words) for k, words in cfg["types"].items()}
     best = max(hits, key=hits.get)
     return best if hits[best] else "other"
-
-
-def yesterday_window(cfg, days=1):
-    tz = ZoneInfo(cfg["timezone"])
-    today = datetime.now(tz).replace(hour=0, minute=0, second=0, microsecond=0)
-    return today - timedelta(days=days), today
 
 
 def score(v, cfg):
@@ -45,29 +52,39 @@ def score(v, cfg):
     }
 
 
-def rank(items, cfg):
-    seen, out = set(), []
-    for days in (1, 2):  # ako nema dovoljno jučerašnjih, proširi na 48 h
-        start, end = yesterday_window(cfg, days)
-        for v in items:
-            vid = v.get("id")
-            ts = v.get("createTime")
-            if not vid or vid in seen or not ts:
-                continue
-            created = datetime.fromtimestamp(int(ts), ZoneInfo(cfg["timezone"]))
-            if not (start <= created < end):
-                continue
-            kw = [str(k) for k in cfg["relevance_keywords"]]
-            if not any(k in _text(v) for k in kw):
-                continue
-            s = score(v, cfg)
-            if s:
-                seen.add(vid)
-                s["window"] = days
-                out.append(s)
-        if len(out) >= cfg["top_n"]:
-            break
+def why_rejected(v, cfg):
+    t = _text(v)
+    if not has(t, cfg["agent_keywords"]):
+        return "nema agenta"
+    if not has(t, cfg["fashion_keywords"]):
+        return "nije odjeća"
+    if has(t, cfg["women_keywords"]):
+        return "žensko"
+    return None
+
+
+def rank(items, cfg, now=None):
+    now = now or time.time()
+    oldest = now - cfg["hours_back"] * 3600
+    seen, out, rejected = set(), [], {}
+    for v in items:
+        vid, ts = v.get("id"), v.get("createTime")
+        if not vid or vid in seen or not ts or not (oldest <= int(ts) <= now):
+            continue
+        seen.add(vid)
+        r = why_rejected(v, cfg)
+        if r:
+            rejected[r] = rejected.get(r, 0) + 1
+            continue
+        s = score(v, cfg)
+        if s:
+            if has(_text(v), cfg["men_keywords"]):
+                s["score"] *= 1.15
+            s["lang"] = v.get("textLanguage")
+            s["full_text"] = (v.get("text") or "").replace("\n", " ")
+            out.append(s)
     out.sort(key=lambda x: x["score"], reverse=True)
+    print(f"U zadnjih {cfg['hours_back']} h: {len(seen)} videa, prošlo {len(out)}, odbijeno {rejected}")
     return out[: cfg["top_n"]]
 
 

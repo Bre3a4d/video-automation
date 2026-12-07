@@ -1,13 +1,15 @@
 # 01 – Telegram bot (ideje za videe)
 
 Svaki dan u **9:00 (Zagreb)** šalje u Telegram:
-- **15 linkova** najboljih videa objavljenih **jučer** na #chinaside #haul #taobao #weidian #kakobuy #hipobuy #uniquefinds #v1cktur
+- **15 linkova** najboljih videa objavljenih u **zadnja 24 h**, samo **muška roba** (odjeća, obuća, dodaci) koja spominje **kineskog agenta** (Litbuy, Kakobuy, Hipobuy, CNFans, Mulebuy, Oopbuy…) ili Weidian/Taobao
+- na dnu **prijevod** opisa za videe koji nisu na engleskom/hrvatskom
 - tip videa (tutorial / selleri / unboxing / finds) i brojke (pregledi, lajkovi, dijeljenja, spremanja)
 - **3 preporuke** koje rekreirati i za koji profil
 
 ## Kako bira
-1. Uzme videe s hashtagova (Apify TikTok Hashtag Scraper), zadrži samo one od jučer (ako ih je premalo – zadnjih 48 h).
-2. Izbaci nerelevantne (#haul je općenit – mora spominjati Taobao/Weidian/agenta/Kinu…).
+1. Uzme videe s hashtagova (Apify TikTok Hashtag Scraper), zadrži samo one iz zadnja 24 h.
+2. Video prolazi samo ako: spominje agenta/Weidian/Taobao **i** odjeću/obuću/brend **i** ne spominje žensko (dress, women, makeup…).
+   Liste riječi su u `config.yaml` (`agent_keywords`, `fashion_keywords`, `women_keywords`) – slobodno dodaj.
 3. Bodovi = doseg (pregledi) + engagement + **spremanja i dijeljenja** (najjači znak namjere kupnje: "spremit ću link za kasnije").
 4. Pomnoži s "affiliate težinom" tipa: tutorial 1.0 > unboxing 0.95 > selleri 0.9 > finds 0.8.
    Tutoriali ("kako naručiti s Kakobuya") vode do **registracije preko tvog linka** – to je glavni izvor affiliate zarade kod agenata.

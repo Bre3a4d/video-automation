@@ -3,12 +3,34 @@ send_hour: 9            # sat slanja (po lokalnom vremenu)
 top_n: 15               # koliko linkova u poruci
 recommend_n: 3          # koliko preporuka za rekreiranje
 results_per_hashtag: 100
+hours_back: 24          # samo videi objavljeni u zadnja 24 h
+translate_to: en        # prijevod opisa koji nisu na engleskom/hrvatskom
+keep_languages: [en, hr]
 
-hashtags: [chinaside, haul, taobao, weidian, kakobuy, hipobuy, uniquefinds, v1cktur]
+hashtags: [chinaside, haul, taobao, weidian, kakobuy, hipobuy, uniquefinds, v1cktur,
+  litbuy, cnfans, mulebuy, oopbuy, kakobuyfinds, weidianfinds, fashionreps]
 
-# Za općenite hashtagove (#haul) video mora spominjati nešto iz Kine/agenta, inače se preskače
-relevance_keywords: [taobao, weidian, "1688", kakobuy, hipobuy, cnfans, mulebuy, allchinabuy, pandabuy,
-  agent, china, chinese, spreadsheet, rep, reps, w2c, qc, seller, finds, aliexpress, temu, v1cktur, chinaside]
+# 1) Video MORA spominjati kineskog agenta ili platformu
+agent_keywords: [litbuy, kakobuy, hipobuy, cnfans, mulebuy, oopbuy, allchinabuy, sugargoo, superbuy, acbuy,
+  joyabuy, orientdig, hoobuy, loongbuy, usfans, pandabuy, basetao, cssbuy, wegobuy, lovegobuy, itaobuy,
+  weidian, taobao, "1688", spreadsheet, agent, chinaside, v1cktur]
+
+# 2) Video MORA biti o odjeći/obući/modnim dodacima ...
+fashion_keywords: [shoe, shoes, sneaker, sneakers, jordan, nike, dunk, yeezy, air force, af1, new balance, asics,
+  jacket, hoodie, hoodies, puffer, coat, jeans, denim, pants, trousers, cargo, joggers, tee, t-shirt, tshirt, shirt,
+  polo, sweater, knit, cardigan, tracksuit, shorts, cap, hat, beanie, belt, sunglasses, glasses, chain, watch,
+  wallet, socks, fit, fits, outfit, outfits, streetwear, clothes, clothing, drip, wardrobe, menswear, mensfashion,
+  moncler, stone island, ralph lauren, lacoste, arcteryx, north face, carhartt, chrome hearts, essentials,
+  fear of god, corteiz, trapstar, gallery dept, balenciaga, rick owens, louis vuitton, prada, nocta, stussy,
+  supreme, bape, off white, dior, gucci, burberry, canada goose, represent, hellstar, sp5der, denim tears,
+  ropa, zapatillas, chaqueta, schuhe, jacke, kleidung, chaussures, veste, vêtements, scarpe, giacca, odjeća, tenisice, jakna]
+
+# 3) ... i to MUŠKOJ. Ako spominje ovo (žensko), izbacuje se.
+women_keywords: [women, womens, women's, woman, girl, girls, girly, ladies, her outfit, for her, dress, dresses,
+  skirt, bikini, bra, lingerie, heels, makeup, lipstick, nails, handbag, purse, crop top, leggings, blouse,
+  mujer, damen, femme, donna, ženska, haljina]
+# Bonus bodovi ako je izričito muško
+men_keywords: [men, mens, men's, guys, him, for him, boyfriend, menswear, mensfashion, hombre, herren, homme, uomo, muška]
 
 # Tipovi videa -> ključne riječi u opisu/hashtagovima
 types:

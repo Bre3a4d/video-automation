@@ -1,4 +1,4 @@
-"""Dnevni izvještaj: 15 najboljih jučerašnjih China-haul TikTok videa + 3 preporuke.
+"""Dnevni izvještaj: 15 najboljih TikTok videa (muška roba + kineski agenti) iz zadnja 24 h + 3 preporuke.
 
   python bot/main.py              # stvarno slanje (provjerava je li 9 h u Zagrebu)
   python bot/main.py --force      # pošalji odmah
@@ -41,9 +41,22 @@ def k(n):
     return f"{n/1e6:.1f}M" if n >= 1e6 else f"{n/1e3:.0f}K" if n >= 1e3 else str(n)
 
 
+def add_translations(top, cfg):
+    from translate import translate
+    keep = set(cfg["keep_languages"])
+    for x in top:
+        if not x["full_text"].strip():
+            continue
+        if x.get("lang") and x["lang"] in keep:
+            continue
+        lang, text = translate(x["full_text"], cfg["translate_to"], x.get("lang"))
+        if lang and lang not in keep:
+            x["lang"], x["translation"] = lang, text
+
+
 def build(top, picks, day):
     e = html.escape
-    out = [f"<b>🔥 Top {len(top)} China-haul TikTok videa – {day}</b>\n"]
+    out = [f"<b>🔥 Top {len(top)} muška roba × kineski agenti – zadnja 24 h ({day})</b>\n"]
     for i, x in enumerate(top, 1):
         out.append(f"{i}. <a href=\"{x['url']}\">@{e(x['author'])}</a> · {LABEL[x['type']]}\n"
                    f"   👁 {k(x['views'])} · ❤️ {k(x['likes'])} · 🔁 {k(x['shares'])} · 💾 {k(x['saves'])}"
@@ -55,8 +68,11 @@ def build(top, picks, day):
         out.append(f"• <b>#{n} → {PROFILE[prof]}</b>: {WHY[x['type']]}. "
                    f"Spremanja+dijeljenja {x['buy_intent']*100:.1f}% pregleda.")
     out.append("\nOdgovori mi u Claudeu npr. <code>3 → en-lice, 7 → hr, 12 → faceless</code> i slažem skripte.")
-    if any(x["window"] == 2 for x in top):
-        out.append("<i>ℹ️ Jučer nije bilo dovoljno videa pa su uključeni i oni od prekjučer.</i>")
+    tr = [(n, x) for n, x in enumerate(top, 1) if x.get("translation")]
+    if tr:
+        out.append("\n<b>🌍 Prijevodi (videi koji nisu na EN/HR)</b>")
+        for n, x in tr:
+            out.append(f"#{n} [{e(x['lang'] or '?')}]: <i>{e(x['translation'][:300])}</i>")
     return "\n".join(out)
 
 
@@ -79,8 +95,10 @@ def main():
         items = fetch_hashtags(cfg["hashtags"], cfg["results_per_hashtag"])
     top = rank(items, cfg)
     if not top:
-        msg = "⚠️ Danas nisam našao relevantne videe od jučer. Provjeri Apify token/limit."
+        msg = "⚠️ U zadnja 24 h nisam našao videe o muškoj robi s kineskim agentima. Provjeri Apify token/limit."
     else:
+        if not a.sample:
+            add_translations(top, cfg)
         msg = build(top, recommend(top, cfg), now.strftime("%d.%m.%Y"))
     if a.dry_run:
         print(msg)
