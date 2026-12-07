@@ -1,7 +1,7 @@
 # 01 – Telegram bot (ideje za videe)
 
 Svaki dan u **9:00 (Zagreb)** šalje u Telegram:
-- **15 linkova** najboljih videa objavljenih u **zadnja 24 h**, samo **muška roba** (odjeća, obuća, dodaci) koja spominje **kineskog agenta** (Litbuy, Kakobuy, Hipobuy, CNFans, Mulebuy, Oopbuy…) ili Weidian/Taobao
+- **8 linkova** (štedni način; 15 kad se kupi Apify plan) najboljih videa objavljenih u **zadnja 24 h**, samo **muška roba** (odjeća, obuća, dodaci) koja spominje **kineskog agenta** (Litbuy, Kakobuy, Hipobuy, CNFans, Mulebuy, Oopbuy…) ili Weidian/Taobao
 - na dnu **prijevod** opisa za videe koji nisu na engleskom/hrvatskom
 - tip videa (tutorial / selleri / unboxing / finds) i brojke (pregledi, lajkovi, dijeljenja, spremanja)
 - **3 preporuke** koje rekreirati i za koji profil
